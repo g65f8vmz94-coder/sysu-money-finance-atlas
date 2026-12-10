@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "width": 320,
+      "lab": "bond",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 320,
+      "lab": "curve",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 320,
+      "lab": "money",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 320,
+      "lab": "reserves",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 390,
+      "lab": "bond",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 390,
+      "lab": "curve",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 390,
+      "lab": "money",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 390,
+      "lab": "reserves",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 1440,
+      "lab": "bond",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 1440,
+      "lab": "curve",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 1440,
+      "lab": "money",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    },
+    {
+      "width": 1440,
+      "lab": "reserves",
+      "drag": true,
+      "independentNumericChecks": 4,
+      "reset": true
+    }
+  ],
+  "issues": []
+}

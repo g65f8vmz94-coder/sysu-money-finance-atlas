@@ -1,0 +1,15 @@
+{
+  "questions": 60,
+  "numerical": 18,
+  "reviewRoutes": 6,
+  "widths": [
+    320,
+    390,
+    1440
+  ],
+  "screenshots": [
+    "390-exam-review.png",
+    "1440-exam-practice.png"
+  ],
+  "errors": []
+}

@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "testedAt": "2026-12-10T06:50:44.109Z",
+  "browser": "Chromium 158.0.8127.108",
+  "offline": true,
+  "totalStates": 882,
+  "viewports": [
+    {
+      "width": 320,
+      "states": 294,
+      "predictions": 95,
+      "reviewPages": 29,
+      "readingSections": 138,
+      "practiceSolutions": 29
+    },
+    {
+      "width": 390,
+      "states": 294,
+      "predictions": 95,
+      "reviewPages": 29,
+      "readingSections": 138,
+      "practiceSolutions": 29
+    },
+    {
+      "width": 1440,
+      "states": 294,
+      "predictions": 95,
+      "reviewPages": 29,
+      "readingSections": 138,
+      "practiceSolutions": 29
+    }
+  ],
+  "issues": [],
+  "sha256": {
+    "dist/app.js": "91878727a3bd4e3cca46c230e27d73809ba37fc79e3bc50d2bab274b89039671",
+    "dist/index.html": "b6e86285531a9e498780946a9de9fc3e6a6687e1e8f373b93836284fa13e06ff",
+    "dist/styles.css": "9c831d07f130bba02b9a84abf9ff8b38adf77039f20c43eee5d96e7f1c70b356",
+    "dist/course-ui.js": "a00dce07a4b84d11abd5bd4a4e8ab73b49ecf72cb1a6f0587d9941bd0dea1ba7",
+    "dist/course-ui.css": "aac2311aab6fc5d30fcb297ec8fba569f246acfb985b6c2f97457aebba8a3d7f",
+    "打开货金图谱.html": "2ca7eb20b41841cfbb109b4f8d3bb9aad7f921f3c3cebd8d0ae8ceb4fe0aa24d"
+  }
+}
