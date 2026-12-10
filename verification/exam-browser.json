@@ -2,6 +2,29 @@
   "questions": 60,
   "numerical": 18,
   "reviewRoutes": 6,
+  "reviewMotion": [
+    {
+      "width": 320,
+      "keyboard": true,
+      "reducedMotion": true,
+      "interruptedMotion": true,
+      "directLink": true
+    },
+    {
+      "width": 390,
+      "keyboard": true,
+      "reducedMotion": true,
+      "interruptedMotion": true,
+      "directLink": true
+    },
+    {
+      "width": 1440,
+      "keyboard": true,
+      "reducedMotion": true,
+      "interruptedMotion": true,
+      "directLink": true
+    }
+  ],
   "widths": [
     320,
     390,
@@ -9,7 +32,8 @@
   ],
   "screenshots": [
     "390-exam-review.png",
-    "1440-exam-practice.png"
+    "1440-exam-practice.png",
+    "1440-exam-review.png"
   ],
   "errors": []
 }

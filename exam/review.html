@@ -1,31 +1,71 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>30 分钟速查 · 货币金融学</title><link rel="stylesheet" href="exam.css"></head>
-<body><header><nav><a class="brand" href="../dist/index.html">货币金融学</a><div><a href="index.html">期末练习</a><a aria-current="page" href="review.html">30 分钟速查</a></div></nav></header><main>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>30 分钟速查 · 货币金融学</title><link rel="stylesheet" href="exam.css"><link rel="stylesheet" href="review.css"><script defer src="review.js"></script></head>
+<body class="review-page"><header><nav><a class="brand" href="../dist/index.html">货币金融学</a><div><a href="index.html">期末练习</a><a aria-current="page" href="review.html">30 分钟速查</a></div></nav></header><main>
 <div class="intro"><h1>考前 30 分钟</h1><p>按六段时间过一遍。每段先回忆做法，展开核对，再点一道题检验。范围依据教师《货金复习重点》第 2–3 页，涵盖所列 13 章。</p></div>
 <section class="route"><h2>从题干选方法</h2><label class="field">题目首先给了什么？<select id="picker"><option value="market">账户、市场或货币职能</option><option value="asset">债券或股票的现金流</option><option value="rates">资产风险、供求或期限</option><option value="balance">银行或央行的一笔交易</option><option value="quantity">价格、产出或货币存量</option><option value="policy">政策冲击、贷款或投资</option></select></label><a id="jump" href="#market">查看对应方法</a></section>
-<details id="market" class="route" open><summary><span class="time">0–4 分钟</span>金融通道与货币职能 · 第 1–3 章</summary>
+<div class="review-list" role="group" aria-label="六个复习时段">
+<details id="market" class="route" open><summary>
+  <span class="time">0–4 分钟</span>
+  <span class="route-title">金融通道与货币职能</span>
+  <span class="route-chapter">第 1–3 章</span>
+  <span class="disclosure" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m6.25 3.75 4.25 4.25-4.25 4.25"/></svg></span>
+</summary>
+<div class="route-panel"><div class="route-body">
 <table><tbody><tr><th>谁付款</th><td>发行证券所得归企业，属于一级市场融资。投资者互相转让旧券，款项归卖方，交易价格仍会影响新发行。</td></tr><tr><th>谁担风险</th><td>直接融资时，出资人对最终借款人持有证券；存款融资时，储户对银行持有债权，银行另向借款人放款。</td></tr><tr><th>钱做什么</th><td>标价对应计价单位，现付成交对应交易媒介，保留购买力对应价值储藏。比较不同货币金额先固定币种和时点。</td></tr></tbody></table>
-<a href="index.html#F05">试答二级市场的作用 →</a><a href="index.html#F07">试答库存标价 →</a></details>
-<details id="asset" class="route"><summary><span class="time">4–10 分钟</span>把现金流放回时间轴 · 第 4、7 章</summary><p>按每期末收息列现金流，最后一期补上本金。下式中 <i>C</i> 为每期票息，<i>F</i> 为面值，<i>n</i> 为余下的期数，<i>i</i> 为与期数口径相同的收益率。</p>
+<div class="route-actions"><a href="index.html#F05">试答二级市场的作用<span aria-hidden="true">→</span></a><a href="index.html#F07">试答库存标价<span aria-hidden="true">→</span></a></div>
+</div></div></details>
+<details id="asset" class="route"><summary>
+  <span class="time">4–10 分钟</span>
+  <span class="route-title">把现金流放回时间轴</span>
+  <span class="route-chapter">第 4、7 章</span>
+  <span class="disclosure" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m6.25 3.75 4.25 4.25-4.25 4.25"/></svg></span>
+</summary>
+<div class="route-panel"><div class="route-body"><p>按每期末收息列现金流，最后一期补上本金。下式中 <i>C</i> 为每期票息，<i>F</i> 为面值，<i>n</i> 为余下的期数，<i>i</i> 为与期数口径相同的收益率。</p>
 <div class="math"><math aria-label="债券价格等于各期票息现值加本金现值"><mi>P</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mfrac><mi>C</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mi>t</mi></msup></mfrac><mo>+</mo><mfrac><mi>F</mi><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>i</mi><mo>)</mo></mrow><mi>n</mi></msup></mfrac></math></div>
 <p>若问持有一年，用「收到的利息＋除息卖价－买价」除以买价。卖出时要把剩余年数减一。若问永续固定息票债，用年票息除以要求收益率。</p>
-<div class="math"><math aria-label="恒定股利增长模型"><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mfrac><msub><mi>D</mi><mn>1</mn></msub><mrow><mi>k</mi><mo>−</mo><mi>g</mi></mrow></mfrac><mspace width=".6em"/><mo>(</mo><mi>k</mi><mo>&gt;</mo><mi>g</mi><mo>)</mo></math></div><p>股票分子是下一期股利。若题目给的是刚支付的股利，先乘一次增长因子。</p><a href="index.html#F10">试答 A 卷两年债 →</a><a href="index.html#F24">试答增长股估值 →</a></details>
-<details id="rates" class="route"><summary><span class="time">10–14 分钟</span>拆开价格、期限和风险 · 第 5–6 章</summary><table><tbody><tr><th>供求</th><td>给定供给，需求右移推高债价、压低收益率。预期通胀上升一般使名义债券需求左移、供给右移，两者都压低债价。</td></tr><tr><th>风险结构</th><td>在相同期限、币种下，比较违约风险、流动性、税收待遇。公司债与国债的利差可能同时含多类补偿。</td></tr><tr><th>期限结构</th><td>纯预期理论将长期利率近似为历期短率的平均；流动性溢价理论还要加期限溢价。向上曲线不足以单独证明预期短率一定上升。</td></tr></tbody></table><a href="index.html#F18">试答反通胀计划 →</a><a href="index.html#F22">试答长端需求冲击 →</a></details>
-<details id="balance" class="route"><summary><span class="time">14–21 分钟</span>银行账表与货币创造 · 第 9、13–15 章</summary>
+<div class="math"><math aria-label="恒定股利增长模型"><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><mfrac><msub><mi>D</mi><mn>1</mn></msub><mrow><mi>k</mi><mo>−</mo><mi>g</mi></mrow></mfrac><mspace width=".6em"/><mo>(</mo><mi>k</mi><mo>&gt;</mo><mi>g</mi><mo>)</mo></math></div><p>股票分子是下一期股利。若题目给的是刚支付的股利，先乘一次增长因子。</p><div class="route-actions"><a href="index.html#F10">试答 A 卷两年债<span aria-hidden="true">→</span></a><a href="index.html#F24">试答增长股估值<span aria-hidden="true">→</span></a></div>
+</div></div></details>
+<details id="rates" class="route"><summary>
+  <span class="time">10–14 分钟</span>
+  <span class="route-title">拆开价格、期限和风险</span>
+  <span class="route-chapter">第 5–6 章</span>
+  <span class="disclosure" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m6.25 3.75 4.25 4.25-4.25 4.25"/></svg></span>
+</summary>
+<div class="route-panel"><div class="route-body"><table><tbody><tr><th>供求</th><td>给定供给，需求右移推高债价、压低收益率。预期通胀上升一般使名义债券需求左移、供给右移，两者都压低债价。</td></tr><tr><th>风险结构</th><td>在相同期限、币种下，比较违约风险、流动性、税收待遇。公司债与国债的利差可能同时含多类补偿。</td></tr><tr><th>期限结构</th><td>纯预期理论将长期利率近似为历期短率的平均；流动性溢价理论还要加期限溢价。向上曲线不足以单独证明预期短率一定上升。</td></tr></tbody></table><div class="route-actions"><a href="index.html#F18">试答反通胀计划<span aria-hidden="true">→</span></a><a href="index.html#F22">试答长端需求冲击<span aria-hidden="true">→</span></a></div>
+</div></div></details>
+<details id="balance" class="route"><summary>
+  <span class="time">14–21 分钟</span>
+  <span class="route-title">银行账表与货币创造</span>
+  <span class="route-chapter">第 9、13–15 章</span>
+  <span class="disclosure" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m6.25 3.75 4.25 4.25-4.25 4.25"/></svg></span>
+</summary>
+<div class="route-panel"><div class="route-body">
 <p>先写交易主体、资产变化和负债变化。公众通货记作 <i>C</i>，存款记作 <i>D</i>，银行准备金记作 <i>R</i>；在本节简化模型中，基础货币为 <i>B</i>，货币供给为 <i>M</i>。</p>
 <div class="math"><math aria-label="基础货币为通货加准备金，货币为通货加存款"><mi>B</mi><mo>=</mo><mi>C</mi><mo>+</mo><mi>R</mi><mo>,</mo><mspace width=".5em"/><mi>M</mi><mo>=</mo><mi>C</mi><mo>+</mo><mi>D</mi></math></div>
 <div class="math"><math aria-label="货币乘数等于一加现金比率除以现金比率加法定准备金率加超额准备金率"><mi>m</mi><mo>=</mo><mfrac><mi>M</mi><mi>B</mi></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>c</mi></mrow><mrow><mi>c</mi><mo>+</mo><mi>r</mi><mo>+</mo><mi>e</mi></mrow></mfrac></math></div>
 <p><i>c</i>、<i>r</i>、<i>e</i> 分别为公众现金、法定准备金、超额准备金与存款的比率。只在无现金漏损、无超额准备金的简化情形，乘数才化为法定准备金率的倒数。</p>
 <ul><li>央行向银行买券，银行准备金增加，所持证券减少。央行资产端证券、负债端准备金同步增加。</li><li>公众提款使准备金转为公众通货。给定其他条件，基础货币不变。遇到存款流出，要按流出后的存款重算法定准备金。</li><li>利率敏感性缺口研究期间净利息收入。缺口为敏感资产减敏感负债，再乘共同的利率变动；久期分析研究价值变化。</li></ul>
-<a href="index.html#F36">试算货币乘数 →</a><a href="index.html#F40">试答防御性卖券 →</a></details>
-<details id="quantity" class="route"><summary><span class="time">21–26 分钟</span>货币需求与流通速度 · 第 19 章</summary>
+<div class="route-actions"><a href="index.html#F36">试算货币乘数<span aria-hidden="true">→</span></a><a href="index.html#F40">试答防御性卖券<span aria-hidden="true">→</span></a></div>
+</div></div></details>
+<details id="quantity" class="route"><summary>
+  <span class="time">21–26 分钟</span>
+  <span class="route-title">货币需求与流通速度</span>
+  <span class="route-chapter">第 19 章</span>
+  <span class="disclosure" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m6.25 3.75 4.25 4.25-4.25 4.25"/></svg></span>
+</summary>
+<div class="route-panel"><div class="route-body">
 <div class="math"><math aria-label="货币流通速度等于名义收入除以货币存量"><mi>V</mi><mo>=</mo><mfrac><mrow><mi>P</mi><mi>Y</mi></mrow><mi>M</mi></mfrac></math></div>
-<p><i>PY</i> 是一段期间的名义收入，<i>M</i> 应用同期间的可比货币余额。比较两期时，用名义产出增长倍数除以货币增长倍数。</p><table><tbody><tr><th>古典数量论</th><td>若速度和实际产出固定，货币量的变化比例会反映在价格水平上。交换恒等式自身并未给出因果方向。</td></tr><tr><th>凯恩斯</th><td>利率影响持币的机会成本。若繁荣带来利率上升，持币意愿相对下降，速度可能上升。</td></tr><tr><th>弗里德曼</th><td>货币需求受较稳定的永久收入影响，当期收入围绕永久收入波动，因此速度可能呈顺周期变化。</td></tr></tbody></table><a href="index.html#F45">试答理论比较 →</a><a href="index.html#F46">试算 A 卷速度 →</a></details>
-<details id="policy" class="route"><summary><span class="time">26–30 分钟</span>写出能得分的传导链 · 第 15、25 章</summary>
+<p><i>PY</i> 是一段期间的名义收入，<i>M</i> 应用同期间的可比货币余额。比较两期时，用名义产出增长倍数除以货币增长倍数。</p><table><tbody><tr><th>古典数量论</th><td>若速度和实际产出固定，货币量的变化比例会反映在价格水平上。交换恒等式自身并未给出因果方向。</td></tr><tr><th>凯恩斯</th><td>利率影响持币的机会成本。若繁荣带来利率上升，持币意愿相对下降，速度可能上升。</td></tr><tr><th>弗里德曼</th><td>货币需求受较稳定的永久收入影响，当期收入围绕永久收入波动，因此速度可能呈顺周期变化。</td></tr></tbody></table><div class="route-actions"><a href="index.html#F45">试答理论比较<span aria-hidden="true">→</span></a><a href="index.html#F46">试算 A 卷速度<span aria-hidden="true">→</span></a></div>
+</div></div></details>
+<details id="policy" class="route"><summary>
+  <span class="time">26–30 分钟</span>
+  <span class="route-title">写出能得分的传导链</span>
+  <span class="route-chapter">第 15、25 章</span>
+  <span class="disclosure" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="m6.25 3.75 4.25 4.25-4.25 4.25"/></svg></span>
+</summary>
+<div class="route-panel"><div class="route-body">
 <p>作答顺序可以是政策操作、金融变量、中间环节、实际支出、成立条件。写两条渠道时，明确每一条最终影响的是消费、投资还是净出口。</p>
-<table><tbody><tr><th>利率</th><td>预期实际融资成本下降，给定预期收益，更多项目可行，投资可能增加。零名义短率时还可讨论通胀预期与长率。</td></tr><tr><th>股价</th><td>重置成本给定时，股价上升推动托宾 q 与企业投资；居民财富上升则可能带动消费。</td></tr><tr><th>信贷</th><td>企业净值和抵押品价值改善，可能缓解借款人信息问题。银行若资本受限或企业缺乏投资机会，增加准备金未必带来贷款增长。</td></tr></tbody></table><a href="index.html#F51">试写 q 与财富渠道 →</a><a href="index.html#F52">试答银行贷款渠道 →</a></details>
-</main><script>
-const picker=document.getElementById('picker'), jump=document.getElementById('jump');
-function align(initial){const el=document.getElementById(location.hash.slice(1));if(el&&el.tagName==='DETAILS'){el.open=true;if(initial){picker.value=el.id;jump.href='#'+el.id;}el.scrollIntoView();}}
-picker.addEventListener('change',()=>{jump.href='#'+picker.value;});jump.addEventListener('click',()=>{document.getElementById(picker.value).open=true;});window.addEventListener('hashchange',()=>align(false));align(true);
-</script></body></html>
+<table><tbody><tr><th>利率</th><td>预期实际融资成本下降，给定预期收益，更多项目可行，投资可能增加。零名义短率时还可讨论通胀预期与长率。</td></tr><tr><th>股价</th><td>重置成本给定时，股价上升推动托宾 q 与企业投资；居民财富上升则可能带动消费。</td></tr><tr><th>信贷</th><td>企业净值和抵押品价值改善，可能缓解借款人信息问题。银行若资本受限或企业缺乏投资机会，增加准备金未必带来贷款增长。</td></tr></tbody></table><div class="route-actions"><a href="index.html#F51">试写 q 与财富渠道<span aria-hidden="true">→</span></a><a href="index.html#F52">试答银行贷款渠道<span aria-hidden="true">→</span></a></div>
+</div></div></details>
+</div>
+</main></body></html>

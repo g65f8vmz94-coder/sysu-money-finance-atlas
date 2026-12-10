@@ -9,13 +9,90 @@ const evidence = path.resolve(folder, '..', 'verification');
 fs.mkdirSync(evidence, { recursive:true });
 const data = JSON.parse(fs.readFileSync(path.join(folder, 'bank.js'), 'utf8').replace(/^window\.MONEY_EXAM = /,'').trim().replace(/;$/,''));
 const local = file => pathToFileURL(path.join(folder,file)).href;
+
+async function checkReviewMotion(page, width) {
+  await page.goto(local('review.html'));
+  const asset = page.locator('#asset');
+  const summary = asset.locator('summary');
+  assert.equal(await page.locator('details > summary').count(), 6);
+  assert.equal(await asset.locator('.route-panel').count(), 1);
+  const height = () => asset.evaluate(el => el.getBoundingClientRect().height);
+  const closed = await height();
+  const box = await summary.boundingBox();
+  assert.ok(box.height >= 44, '速查标题触控高度不足');
+
+  if (width < 500) await summary.tap();
+  else await summary.click();
+  assert.equal(await summary.evaluate(el => el.matches(':focus-visible')), false);
+  const open = await height();
+  assert.ok(open > closed + 40, '减少动态模式应在点击时显示正文');
+  await summary.press('Space');
+  assert.equal(await asset.evaluate(el => el.open), false, '空格应收起分段');
+  assert.ok(Math.abs(await height() - closed) < 2, '减少动态模式应即时收起');
+  await page.keyboard.press('Tab');
+  assert.equal(await asset.evaluate(el => el.contains(document.activeElement)), false, '收起正文中的题目链接应跳过');
+  await page.keyboard.press('Shift+Tab');
+  assert.ok(await summary.evaluate(el => document.activeElement === el && el.matches(':focus-visible')));
+  await summary.press('Enter');
+  assert.equal(await asset.evaluate(el => el.open), true, '回车应展开分段');
+  await page.keyboard.press('Tab');
+  assert.ok(await asset.locator('.route-panel').evaluate(el => el.contains(document.activeElement)), '展开后的题目链接应可用键盘访问');
+  await summary.click();
+
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const movement = await asset.evaluate(async (el, limits) => {
+    const trigger = el.querySelector('summary');
+    const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+    const measure = () => el.getBoundingClientRect().height;
+    await nextFrame();
+    trigger.click();
+    let middle;
+    for (let i = 0; i < 90; i++) {
+      await nextFrame();
+      const current = measure();
+      if (current > limits.closed + (limits.open - limits.closed) * .24 && current < limits.open - 1) {
+        middle = current;
+        break;
+      }
+      if (current >= limits.open - 1) break;
+    }
+    if (middle === undefined) return {intermediate:false};
+    trigger.click();
+    const onReverse = measure();
+    let descending = false;
+    for (let i = 0; i < 90; i++) {
+      await nextFrame();
+      const current = measure();
+      if (current < middle - 1 && current > limits.closed + 1) descending = true;
+      if (Math.abs(current - limits.closed) < 1 && !el.open) break;
+    }
+    return {intermediate:true, continuous:Math.abs(onReverse-middle)<2, descending,
+      closed: !el.open && Math.abs(measure()-limits.closed)<2};
+  }, {closed, open});
+  assert.deepEqual(movement, {intermediate:true, continuous:true, descending:true, closed:true}, '展开中再次点击时应从可见高度连续收回 '+width);
+  await page.selectOption('#picker','policy');
+  await page.locator('#jump').click();
+  await page.waitForFunction(() => {
+    const section = document.getElementById('policy');
+    if (!section.open || section.querySelector('.route-panel').getAnimations().length) return false;
+    const top = section.getBoundingClientRect().top;
+    const margin = parseFloat(getComputedStyle(section).scrollMarginTop);
+    const atBottom = document.documentElement.scrollHeight - innerHeight - scrollY < 2;
+    return top >= margin - 2 && (top <= margin + 2 || atBottom);
+  });
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(local('review.html')+'#quantity');
+  assert.equal(await page.locator('#quantity').evaluate(el=>el.open), true);
+  return {width,keyboard:true, reducedMotion:true, interruptedMotion:true, directLink:true};
+}
+
 (async()=>{
   const browser=await chromium.launch({headless:true, ...(process.env.CHROME_BIN ? {executablePath:process.env.CHROME_BIN} : {})});
   const issues=[];
-  const report={questions:0, numerical:0, reviewRoutes:0, widths:[], screenshots:[], errors:issues};
+  const report={questions:0, numerical:0, reviewRoutes:0, reviewMotion:[], widths:[], screenshots:[], errors:issues};
   try{
     for(const width of [320,390,1440]){
-      const ctx=await browser.newContext({offline:true,viewport:{width,height:880},reducedMotion:'reduce'});
+      const ctx=await browser.newContext({offline:true,viewport:{width,height:880},hasTouch:width<500,reducedMotion:'reduce'});
       const page=await ctx.newPage();
       page.on('pageerror',e=>issues.push(e.message));
       page.on('console',m=>{if(m.type()==='error')issues.push(m.text());});
@@ -66,7 +143,14 @@ const local = file => pathToFileURL(path.join(folder,file)).href;
         assert.equal(await page.locator('.solution li').count(),2);await fits();
         if(width===1440)report.questions++;
       }
+      report.reviewMotion.push(await checkReviewMotion(page, width));
       await page.goto(local('review.html'));await fits();
+      if(width===1440){
+        await page.locator('#market').evaluate(el=>el.scrollIntoView({block:'start'}));
+        const shot='1440-exam-review.png';
+        await page.screenshot({path:path.join(evidence,shot)});
+        report.screenshots.push(shot);
+      }
       const entries=await page.locator('#picker option').evaluateAll(xs=>xs.map(x=>x.value));
       for(const id of entries){
         await page.selectOption('#picker',id);await page.locator('#jump').click();
