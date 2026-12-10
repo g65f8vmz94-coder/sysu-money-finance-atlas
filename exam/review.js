@@ -29,7 +29,7 @@ function setExpanded(section, expanded, animate = true) {
     summary.removeAttribute('aria-expanded');
     transitions.delete(section);
   }
-  if (!animate || reducedMotion.matches || !panel.animate || Math.abs(target - height) < 1) {
+  if (!animate || document.hidden || reducedMotion.matches || !panel.animate || Math.abs(target - height) < 1) {
     settle();
     return;
   }
@@ -42,12 +42,13 @@ function setExpanded(section, expanded, animate = true) {
     easing: 'cubic-bezier(.22,.72,.24,1)',
     fill: 'both'
   });
-  transitions.set(section, {expanded, animation});
-  animation.onfinish = () => {
+  function finish() {
     if (transitions.get(section)?.animation !== animation) return;
     settle();
     animation.cancel();
-  };
+  }
+  transitions.set(section, {expanded, animation, finish});
+  animation.onfinish = finish;
 }
 
 for (const section of sections) {
@@ -57,11 +58,11 @@ for (const section of sections) {
     setExpanded(section, !(transitions.get(section)?.expanded ?? section.open));
   });
 }
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) {
-    for (const {animation} of transitions.values()) animation.finish();
-  }
-});
+function finishTransitions() {
+  for (const transition of transitions.values()) transition.finish();
+}
+reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) finishTransitions(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) finishTransitions(); });
 
 function showMethod(section, {initial = false, focus = false} = {}) {
   if (!section?.matches('.review-list details')) return;
